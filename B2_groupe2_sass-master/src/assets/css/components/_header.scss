@@ -1,0 +1,23 @@
+header{
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 5rem;
+
+    .logo{
+        width: 250px;
+        height: 100px;
+    }
+
+    nav{
+
+        & > ul{
+            display: flex;
+        }
+
+    }
+}
+
+.menu-deroulant{
+    height: 60px;
+    
+}

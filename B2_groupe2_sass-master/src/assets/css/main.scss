@@ -1,0 +1,122 @@
+@use 'components/var' as *;
+@use 'components/mixins' as *;
+@use 'components/icons';
+@use 'components/header';
+@use 'pages/home';
+@use 'components/footer';
+
+:root{
+    --gold:#CEAB5D;
+    --yellow:#ECC747;
+    --green:rgb(69, 82, 31);
+    --light-green:#909B25;
+    --green-n:#CACA92;
+    --green-deep:#B4D69C;
+    --black:#000;
+    --grey:#F7F5F3;
+    --white:#fff;
+    --gray:#9CA3A5;
+    --brown: #E4D6B2;
+    --blue:#BFD1DB;
+    --base-px:10px;
+    --grid-gap:2rem;
+    
+}
+
+*,::before,::after{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html{
+    font-size: var(--base-px);
+}
+
+body{
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.6rem;
+    line-height: 2.4rem;
+    font-weight: 400;
+}
+
+a{
+    text-decoration: none;
+}
+
+li{
+    list-style: none;
+}
+
+img,
+video{
+    width: 100%;
+    height: 100%;
+}
+
+section{
+    position: relative;
+    padding: 2%;
+}
+
+main{
+    overflow: hidden;
+}
+
+.container{
+    width: 1300px;
+    min-width: 250px;
+    margin-inline: auto;
+}
+
+.row{
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap:var(--grid-gap);
+}
+
+
+
+
+@include grid();
+
+
+@include mq(md){
+    .container{
+        width: 1000px;
+    }
+
+    @include grid('-md-');
+
+}
+
+@include mq(sm){
+    .container{
+        width: 700px!important;
+    }
+
+    @include grid('-sm-');
+}
+
+@include mq(xs){
+    .container{
+        width: 500px!important;
+    }
+
+    @include grid('-xs-');
+
+}
+
+@include mq(xxs){
+    .container{
+        width: 90%!important;
+    }
+
+    .row{
+        gap:2rem 0;
+    }
+
+    [class*='col-']:not(.freeze){
+        grid-column: span 12!important;
+    }
+}
